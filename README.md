@@ -24,6 +24,7 @@ The notes are plain Markdown with screenshots and Mermaid diagrams, so they read
 | 10 | [Data Types: Sorted Sets](notes/10-sorted-sets.md) | Leaderboards, hash table + skip list, search and rank step by step |
 | 11 | [Memory Management](notes/11-memory-management.md) | `used_memory` vs RSS, `maxmemory`, OOM errors, eviction policies, how LRU/LFU work inside |
 | 12 | [Atomicity and Transactions](notes/12-atomicity-and-transactions.md) | Atomic commands, races between commands, `MULTI/EXEC/DISCARD`, `SessionCallback`, why there's no rollback |
+| 13 | [Optimistic and Pessimistic Locking](notes/13-optimistic-and-pessimistic-locking.md) | `WATCH` and retries, inside `multi.c`, distributed locks with `SET NX EX`, safe unlock (`DELEX`, Lua), watchdog renewal, fencing tokens, deadlocks |
 
 Every chapter has **Previous / Index / Next** links at the top and bottom, so you can read them in order without coming back here. The [notes index](notes/README.md) also has a learning-path diagram and a quick command cheat sheet.
 
@@ -39,10 +40,11 @@ flowchart LR
     D --> E[06-10 Data Types]
     E --> F[11 Memory Management]
     F --> G[12 Atomicity & Transactions]
+    G --> H[13 Optimistic & Pessimistic Locking]
 ```
 
 - **Just want to use Redis?** Read 01, 04, 05, then 06–10.
-- **Preparing for interviews or curious about internals?** Add 02, 03, 11 and 12.
+- **Preparing for interviews or curious about internals?** Add 02, 03, 11, 12 and 13.
 
 ---
 
@@ -68,7 +70,7 @@ docker exec -it redis redis-cli ping   # → PONG
 ├── README.md        ← you are here
 ├── notes/           ← the notes (start with 01-what-is-redis.md)
 │   ├── README.md    ← notes index, learning path, command cheat sheet
-│   ├── 01-…12-*.md
+│   ├── 01-…13-*.md
 │   └── images/      ← screenshots and diagrams used by the notes
 └── pdf/             ← original course PDFs the notes are based on
 ```

@@ -1,6 +1,6 @@
 # 12 · Redis Atomicity and Transactions
 
-[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md)
+[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](13-optimistic-and-pessimistic-locking.md)
 
 ---
 
@@ -388,4 +388,4 @@ Final state, which is **inconsistent**:
 
 ---
 
-[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md)
+[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](13-optimistic-and-pessimistic-locking.md)
