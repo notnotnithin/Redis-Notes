@@ -19,7 +19,7 @@
 
 ## What we want to set up
 
-![Setup overview](images/04-setup-overview.png)
+![Setup overview](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-setup-overview.png)
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Ways to run the Redis server
 
-![Install options](images/04-install-options.png)
+![Install options](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-install-options.png)
 
 | Option | Linux | macOS | Windows |
 |---|:---:|:---:|:---:|
@@ -56,7 +56,7 @@ In these notes we'll do both: a **native macOS install** (very similar on Linux)
 brew --version
 ```
 
-![brew --version](images/04-brew-version.png)
+![brew --version](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-brew-version.png)
 
 ### Step 2: Install Redis
 
@@ -75,7 +75,7 @@ redis-server --version
 redis-cli --version
 ```
 
-![Redis versions](images/04-redis-versions.png)
+![Redis versions](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-redis-versions.png)
 
 ### Step 4: Start the Redis server
 
@@ -89,7 +89,7 @@ There are two ways:
 
 Running in the foreground shows the familiar Redis banner, including the **version**, **mode** (standalone), **port** and **PID**:
 
-![redis-server startup banner](images/04-redis-server-banner.png)
+![redis-server startup banner](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-redis-server-banner.png)
 
 > Notice the warning *"The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128."* That's the accept-queue limit we discussed in [Architecture Part 1](02-architecture-part-1.md#step-2-a-client-connects): effective size = `min(tcp-backlog, somaxconn)`.
 
@@ -114,7 +114,7 @@ OK
 - `PING` is a **health check**. If Redis is alive, it replies `PONG`.
 - `SET` / `GET` just store a value under the key `greeting` and read it back.
 
-![redis-cli PING/SET/GET](images/04-redis-cli-ping.png)
+![redis-cli PING/SET/GET](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-redis-cli-ping.png)
 
 ---
 
@@ -162,7 +162,7 @@ Start the server with this file:
 redis-server ~/redis-lab/my-redis.conf
 ```
 
-![redis-server with custom config](images/04-server-with-config.png)
+![redis-server with custom config](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-server-with-config.png)
 
 > ⚠️ Notice the first attempt in the screenshot failed with **`FATAL CONFIG FILE ERROR ... No such file or directory`**: the `dir` folder must **exist** before Redis starts. Create it with `mkdir -p` first.
 
@@ -172,7 +172,7 @@ Connect to the new port:
 redis-cli -h 127.0.0.1 -p 6380 PING
 ```
 
-![PING on port 6380](images/04-ping-6380.png)
+![PING on port 6380](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-ping-6380.png)
 
 ---
 
@@ -197,7 +197,7 @@ Install **Docker Desktop** from Docker's official site. Redis's own docs link to
 docker --version
 ```
 
-![docker --version](images/04-docker-version.png)
+![docker --version](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-docker-version.png)
 
 ### Step 2: Run Redis
 
@@ -213,7 +213,7 @@ docker run -d --name redis -p 6379:6379 redis
 | `-p 6379:6379` | Port mapping: **host port : container port** |
 | `redis` | The image to use. Docker downloads it the first time. |
 
-![Port mapping](images/04-port-mapping.png)
+![Port mapping](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-port-mapping.png)
 
 ```mermaid
 flowchart LR
@@ -221,7 +221,7 @@ flowchart LR
     B -- "-p 6379:6379" --> C["Container port 6379<br/>redis-server running inside"]
 ```
 
-![docker run output](images/04-docker-run.png)
+![docker run output](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-docker-run.png)
 
 ### Step 3: Connect to the server
 
@@ -244,7 +244,7 @@ docker exec -it redis redis-cli
 | `redis` | Name of the running container |
 | `redis-cli` | The command to run inside that container |
 
-![docker exec redis-cli](images/04-docker-exec.png)
+![docker exec redis-cli](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-docker-exec.png)
 
 Useful container commands:
 
@@ -305,7 +305,7 @@ curl http://localhost:8080/redis/test
 # hello from springboot
 ```
 
-![Calling the API from Postman](images/04-postman.png)
+![Calling the API from Postman](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-postman.png)
 
 ### Step 5: Double-check from redis-cli
 
@@ -314,7 +314,7 @@ docker exec -it redis redis-cli GET greeting
 # "hello from springboot"
 ```
 
-![GET greeting from redis-cli](images/04-get-greeting.png)
+![GET greeting from redis-cli](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/04-get-greeting.png)
 
 The value written by Spring Boot is visible from `redis-cli`, which proves both clients are talking to the **same Redis server**.
 

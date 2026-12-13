@@ -105,7 +105,7 @@ There are two ways to measure how much memory Redis uses:
 
 Check them with `INFO memory`:
 
-![INFO memory output](images/11-info-memory.png)
+![INFO memory output](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/11-info-memory.png)
 
 These two numbers are rarely equal. What the difference tells us:
 
@@ -182,7 +182,7 @@ Redis instance, maxmemory = 1 GB
 
 **Option 1: in the config file** (from the [Installation](04-installation-and-running.md#check-and-customise-configuration) notes)
 
-![maxmemory in the conf file](images/11-conf-maxmemory.png)
+![maxmemory in the conf file](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/11-conf-maxmemory.png)
 
 ```conf
 port 6379
@@ -212,7 +212,7 @@ Verify with `INFO memory`.
 
 With `maxmemory 1mb`, keep adding keys:
 
-![OOM error when maxmemory is exceeded](images/11-oom-error.png)
+![OOM error when maxmemory is exceeded](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/11-oom-error.png)
 
 ```text
 127.0.0.1:6379> SET k6 v6
@@ -221,7 +221,7 @@ With `maxmemory 1mb`, keep adding keys:
 
 Why did Redis refuse instead of making room? Check the policy:
 
-![maxmemory-policy noeviction](images/11-noeviction.png)
+![maxmemory-policy noeviction](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/11-noeviction.png)
 
 ```text
 127.0.0.1:6379> CONFIG GET maxmemory-policy
@@ -284,7 +284,7 @@ int performEvictions(void) {
 
 #### Connecting the dots
 
-![Execution flow](images/11-execution-flow.png)
+![Execution flow](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/11-execution-flow.png)
 
 ```mermaid
 flowchart TD

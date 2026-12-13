@@ -194,7 +194,7 @@ Each helper only exposes the operations that make sense for that type:
 
 ### 2. Serialization
 
-![Serialization flow](images/05-serialization-flow.png)
+![Serialization flow](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/05-serialization-flow.png)
 
 ```mermaid
 sequenceDiagram
@@ -290,7 +290,7 @@ sequenceDiagram
     F-->>RT: RedisConnection (LettuceConnection by default)
 ```
 
-![Connection factory hierarchy](images/05-connection-factory.png)
+![Connection factory hierarchy](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/05-connection-factory.png)
 
 ```mermaid
 classDiagram

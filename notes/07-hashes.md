@@ -67,7 +67,7 @@ public class RedisTestController {
 
 In Redis Insight, a Hash appears with its fields listed as a table:
 
-![Hash key in Redis Insight](images/07-insight-hash.png)
+![Hash key in Redis Insight](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/07-insight-hash.png)
 
 ---
 

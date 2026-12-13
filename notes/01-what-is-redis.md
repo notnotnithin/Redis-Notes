@@ -46,7 +46,7 @@ SELECT * FROM products WHERE id = 101;
 
 For each request, PostgreSQL has to walk the B-Tree index, find the table page, check whether that page is already in its buffer (RAM), and if not, read it from disk.
 
-![Database page lookup flow](images/01-db-page-lookup.png)
+![Database page lookup flow](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-db-page-lookup.png)
 
 > PostgreSQL stores table data in fixed-size **pages**. Frequently used pages are kept in a RAM buffer, but the database still has to do the index lookup, buffer check and query execution for *every single request*.
 
@@ -54,7 +54,7 @@ For each request, PostgreSQL has to walk the B-Tree index, find the table page, 
 
 A typical connection pool (for example **HikariCP**) holds only **10–20 connections** per service instance. If 50,000 requests are fighting for 10–20 connections, most of them simply wait in a queue. Those that wait too long time out and fail.
 
-![HikariCP connection pool queueing](images/01-connection-pool-queue.png)
+![HikariCP connection pool queueing](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-connection-pool-queue.png)
 
 ```mermaid
 flowchart LR
@@ -165,7 +165,7 @@ Redis is **not a library** we import into our code. It runs as a **separate serv
 
 The most common pattern is **cache-aside** (also called *lazy loading*):
 
-![Cache-aside pattern](images/01-cache-aside.png)
+![Cache-aside pattern](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-cache-aside.png)
 
 ```mermaid
 sequenceDiagram
@@ -234,7 +234,7 @@ If losing this data is **not** acceptable, we must configure durability and avai
 
 Redis has a built-in **Publish/Subscribe** feature. Services subscribe to a *channel*; when someone publishes to that channel, every subscriber receives the message instantly.
 
-![Redis Pub/Sub flow](images/01-pubsub.png)
+![Redis Pub/Sub flow](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-pubsub.png)
 
 ```mermaid
 sequenceDiagram
@@ -264,7 +264,7 @@ Because every app instance shares the same Redis, Redis can coordinate work *acr
 
 Make sure **only one instance** of our app runs a scheduled job, even when several copies of the app are running.
 
-![Distributed lock flow](images/01-distributed-lock.png)
+![Distributed lock flow](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-distributed-lock.png)
 
 ```mermaid
 sequenceDiagram
@@ -286,7 +286,7 @@ sequenceDiagram
 
 Limit how many requests **one user** can make **across all our app instances combined**.
 
-![Rate limiting with and without Redis](images/01-rate-limiting.png)
+![Rate limiting with and without Redis](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/01-rate-limiting.png)
 
 - **Without Redis:** each instance keeps its own counter. With 2 instances and a limit of 100, the user effectively gets **200** requests.
 - **With Redis:** all instances share **one central counter** in Redis and update it **atomically** (for example with `INCR`), so the limit really is 100.

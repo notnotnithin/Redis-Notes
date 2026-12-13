@@ -27,7 +27,7 @@ The usual answer is: **"Because Redis stores data in RAM."**
 
 That's true, but it's **not the complete answer**. RAM is only one part of the story. Redis is fast because of several design decisions working together:
 
-![Why Redis is fast](images/02-why-redis-is-fast.png)
+![Why Redis is fast](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/02-why-redis-is-fast.png)
 
 ```mermaid
 flowchart TD
@@ -54,7 +54,7 @@ To understand these properly, let's go one level deeper and follow a request fro
 
 ## Process vs Thread (quick refresher)
 
-![Process vs Thread](images/02-process-vs-thread.png)
+![Process vs Thread](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/02-process-vs-thread.png)
 
 **Process**
 - Think of a process as a **sealed apartment**. It has its own private memory space and its own resources.

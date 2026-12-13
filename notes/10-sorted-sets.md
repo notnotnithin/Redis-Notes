@@ -104,7 +104,7 @@ A **skip list** solves this by adding **levels** on top of the linked list:
 
 Higher levels act like **express lanes** that let us skip over many nodes at once.
 
-![Skip list structure](images/10-skiplist-search.png)
+![Skip list structure](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/10-skiplist-search.png)
 
 ```text
 L3: Head ───────────────────────────────────────────────► [Pooja,1500]
@@ -143,7 +143,7 @@ Because each level skips roughly half of the nodes below it, a search takes **O(
 
 Each forward pointer in the skip list also stores a **span**: *how many bottom-level (L1) nodes this pointer jumps over*.
 
-![Skip list with span values](images/10-skiplist-span.png)
+![Skip list with span values](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/10-skiplist-span.png)
 
 To get a member's rank, Redis **adds up the spans** of the pointers it followed during the search:
 

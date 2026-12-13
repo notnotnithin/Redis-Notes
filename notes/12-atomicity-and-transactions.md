@@ -24,7 +24,7 @@
 
 ## Every command is atomic
 
-![Single-threaded command execution](images/12-single-thread-model.png)
+![Single-threaded command execution](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/12-single-thread-model.png)
 
 ```mermaid
 flowchart LR
@@ -229,7 +229,7 @@ public class RedisTestController {
 
 **`RedisTemplate` does not guarantee that these separate calls use the same physical connection.** Each call may borrow a connection from the pool and give it back afterwards.
 
-![Wrong way: commands spread over different connections](images/12-wrong-way-connections.png)
+![Wrong way: commands spread over different connections](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/12-wrong-way-connections.png)
 
 Conceptually we could end up with:
 

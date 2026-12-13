@@ -65,7 +65,7 @@ Two very common doubts come up here.
 
 Imagine data arrives on **200 connections at once** (fd 200 … fd 400). `epoll_wait()` returns all of them as readable.
 
-![I/O threads and client buffers](images/03-io-threads-client-buffer.png)
+![I/O threads and client buffers](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/03-io-threads-client-buffer.png)
 
 Redis can **split the reading work**:
 
@@ -135,7 +135,7 @@ redisObject {
 }
 ```
 
-![Listpack encoding for a small hash](images/03-listpack.png)
+![Listpack encoding for a small hash](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/03-listpack.png)
 
 Because this hash is **small**, Redis doesn't build a real hash table for it. It stores the fields and values **back-to-back in one compact block of memory** called a **listpack**:
 
@@ -236,7 +236,7 @@ Redis can save data to disk in two ways (covered in depth in a later topic):
 
 **No.** The OS uses **Copy-on-Write (CoW)**:
 
-![Copy-on-write after fork](images/03-copy-on-write.png)
+![Copy-on-write after fork](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/03-copy-on-write.png)
 
 - Right after `fork()`, the child does **not** copy the parent's memory. Both processes' virtual memory simply **point to the same physical pages** in RAM.
 - The child only needs to **read** memory and write it to disk, so sharing is perfect.

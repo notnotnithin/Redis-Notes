@@ -103,7 +103,7 @@ public class RedisTestController {
 
 In Redis Insight, you can see the **key**, its **type** (STRING), size, TTL and the **value**:
 
-![String key in Redis Insight](images/06-insight-string.png)
+![String key in Redis Insight](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/06-insight-string.png)
 
 ---
 
