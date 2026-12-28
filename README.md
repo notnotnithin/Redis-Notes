@@ -1,6 +1,6 @@
 # Redis Notes
 
-Beginner-friendly notes on **Redis**, from *"why does it exist?"* through its internals (event loop, RESP, hash tables, skip lists, eviction) to using it from **Spring Boot** with `RedisTemplate`.
+Beginner-friendly notes on **Redis**, from *"why does it exist?"* through its internals (event loop, RESP, hash tables, skip lists, eviction) to using it from **Spring Boot**, running it on **AWS ElastiCache**, and caching patterns in production.
 
 The notes are plain Markdown with screenshots and Mermaid diagrams, so they read well on GitHub and in note apps such as Obsidian, Typora or VS Code.
 
@@ -22,9 +22,14 @@ The notes are plain Markdown with screenshots and Mermaid diagrams, so they read
 | 08 | [Data Types: Lists](notes/08-lists.md) | Queues and stacks, indexes, `LRANGE`, time complexities |
 | 09 | [Data Types: Sets](notes/09-sets.md) | Unique members, `SINTER/SUNION/SDIFF`, `SSCAN` cursors |
 | 10 | [Data Types: Sorted Sets](notes/10-sorted-sets.md) | Leaderboards, hash table + skip list, search and rank step by step |
-| 11 | [Memory Management](notes/11-memory-management.md) | `used_memory` vs RSS, `maxmemory`, OOM errors, eviction policies, how LRU/LFU work inside |
-| 12 | [Atomicity and Transactions](notes/12-atomicity-and-transactions.md) | Atomic commands, races between commands, `MULTI/EXEC/DISCARD`, `SessionCallback`, why there's no rollback |
-| 13 | [Optimistic and Pessimistic Locking](notes/13-optimistic-and-pessimistic-locking.md) | `WATCH` and retries, inside `multi.c`, distributed locks with `SET NX EX`, safe unlock (`DELEX`, Lua), watchdog renewal, fencing tokens, deadlocks |
+| 11 | [Memory Management Part 1: Tracking and maxmemory](notes/11-memory-management-part-1.md) | `zmalloc`, `used_memory` vs RSS, `maxmemory`, OOM errors, `processCommand` → `performEvictions` |
+| 12 | [Memory Management Part 2: Eviction Policies](notes/12-memory-management-part-2.md) | Eviction policies, the 24-bit `lru` field, LRU idle time, LFU counter + decay, sampling and the eviction pool |
+| 13 | [Atomicity and Transactions](notes/13-atomicity-and-transactions.md) | Atomic commands, races between commands, `MULTI/EXEC/DISCARD`, `SessionCallback`, why there's no rollback |
+| 14 | [Optimistic and Pessimistic Locking](notes/14-optimistic-and-pessimistic-locking.md) | `WATCH` and retries, inside `multi.c`, distributed locks with `SET NX EX`, safe unlock (`DELEX`, Lua), watchdog renewal, fencing tokens, deadlocks |
+| 15 | [Amazon ElastiCache](notes/15-elasticache.md) | Valkey vs Redis OSS vs Memcached, node-based vs serverless, shards and hash slots, `MOVED` / `CROSSSLOT`, hash tags, reading from replicas, hands-on setup |
+| 16 | [Redis as a Cache Part 1: Strategies and Cache-Aside](notes/16-redis-as-cache-part-1.md) | The four caching strategies, cache-aside failure cases, outbox / CDC / delayed double delete, `@Cacheable` and `CacheInterceptor` internals |
+| 17 | [Redis as a Cache Part 2: Read-Through, Write-Through, Write-Behind](notes/17-redis-as-cache-part-2.md) | Cache layers and loaders, `@CachePut`, the `@Transactional` ordering gap, write-behind with a queue and its failure cases |
+| 18 | [Redis as a Cache Part 3: Stampede, Penetration, Avalanche](notes/18-redis-as-cache-part-3.md) | Lock per key, `sync = true`, stale-while-revalidate, negative caching, Bloom filters, TTL jitter, rate limiter / bulkhead / circuit breaker |
 
 Every chapter has **Previous / Index / Next** links at the top and bottom, so you can read them in order without coming back here. The [notes index](notes/README.md) also has a learning-path diagram and a quick command cheat sheet.
 
@@ -38,13 +43,16 @@ flowchart LR
     B --> C[04 Install & Run]
     C --> D[05 RedisTemplate]
     D --> E[06-10 Data Types]
-    E --> F[11 Memory Management]
-    F --> G[12 Atomicity & Transactions]
-    G --> H[13 Optimistic & Pessimistic Locking]
+    E --> F[11-12 Memory Management]
+    F --> G[13 Atomicity & Transactions]
+    G --> H[14 Optimistic & Pessimistic Locking]
+    H --> I[15 ElastiCache]
+    I --> J[16-18 Redis as a Cache]
 ```
 
 - **Just want to use Redis?** Read 01, 04, 05, then 06–10.
-- **Preparing for interviews or curious about internals?** Add 02, 03, 11, 12 and 13.
+- **Using Redis as a cache in production?** Add 15–18 (ElastiCache and the caching chapters).
+- **Preparing for interviews or curious about internals?** Add 02, 03 and 11–14.
 
 ---
 
@@ -70,7 +78,7 @@ docker exec -it redis redis-cli ping   # → PONG
 ├── README.md        ← you are here
 ├── notes/           ← the notes (start with 01-what-is-redis.md)
 │   ├── README.md    ← notes index, learning path, command cheat sheet
-│   ├── 01-…13-*.md
+│   ├── 01-…18-*.md
 │   └── images/      ← screenshots and diagrams used by the notes
 └── pdf/             ← original course PDFs the notes are based on
 ```

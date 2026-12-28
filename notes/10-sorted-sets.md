@@ -1,6 +1,6 @@
 # 10 · Redis Data Types: Sorted Sets (ZSET)
 
-[← Previous: Sets](09-sets.md) | [🏠 Index](README.md) | [Next: Memory Management →](11-memory-management.md)
+[← Previous: Sets](09-sets.md) | [🏠 Index](README.md) | [Next: Memory Management Part 1 →](11-memory-management-part-1.md)
 
 ---
 
@@ -238,4 +238,4 @@ public class RedisTestController {
 
 ---
 
-[← Previous: Sets](09-sets.md) | [🏠 Index](README.md) | [Next: Memory Management →](11-memory-management.md)
+[← Previous: Sets](09-sets.md) | [🏠 Index](README.md) | [Next: Memory Management Part 1 →](11-memory-management-part-1.md)

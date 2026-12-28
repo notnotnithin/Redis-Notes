@@ -20,9 +20,14 @@ Each chapter has **previous / next** links at the top and bottom, a table of con
 | 08 | [Data Types: Lists](08-lists.md) | Queues & stacks, indexes, `LRANGE`, time complexities |
 | 09 | [Data Types: Sets](09-sets.md) | Unique members, `SINTER/SUNION/SDIFF`, `SSCAN` cursors |
 | 10 | [Data Types: Sorted Sets](10-sorted-sets.md) | Leaderboards, hash table + **skip list**, search & rank (span) step by step |
-| 11 | [Memory Management](11-memory-management.md) | `zmalloc`, `used_memory` vs RSS, `maxmemory`, OOM, eviction policies, LRU/LFU internals, sampling |
-| 12 | [Atomicity and Transactions](12-atomicity-and-transactions.md) | Atomic commands, races between commands, `MULTI/EXEC/DISCARD`, `SessionCallback`, no rollback |
-| 13 | [Optimistic and Pessimistic Locking](13-optimistic-and-pessimistic-locking.md) | `WATCH` and retries, inside `multi.c`, distributed locks with `SET NX EX`, safe unlock (`DELEX`, Lua), watchdog renewal, fencing tokens, deadlocks |
+| 11 | [Memory Management Part 1: Tracking and maxmemory](11-memory-management-part-1.md) | `zmalloc`, `used_memory` vs RSS, `maxmemory`, OOM errors, `processCommand` → `performEvictions` |
+| 12 | [Memory Management Part 2: Eviction Policies](12-memory-management-part-2.md) | Eviction policies, the 24-bit `lru` field, LRU idle time, LFU counter + decay, sampling and the eviction pool |
+| 13 | [Atomicity and Transactions](13-atomicity-and-transactions.md) | Atomic commands, races between commands, `MULTI/EXEC/DISCARD`, `SessionCallback`, why there's no rollback |
+| 14 | [Optimistic and Pessimistic Locking](14-optimistic-and-pessimistic-locking.md) | `WATCH` and retries, inside `multi.c`, distributed locks with `SET NX EX`, safe unlock (`DELEX`, Lua), watchdog renewal, fencing tokens, deadlocks |
+| 15 | [Amazon ElastiCache](15-elasticache.md) | Valkey vs Redis OSS vs Memcached, node-based vs serverless, shards and hash slots, `MOVED` / `CROSSSLOT`, hash tags, reading from replicas, hands-on setup |
+| 16 | [Redis as a Cache Part 1: Strategies and Cache-Aside](16-redis-as-cache-part-1.md) | The four caching strategies, cache-aside failure cases, outbox / CDC / delayed double delete, `@Cacheable` and `CacheInterceptor` internals |
+| 17 | [Redis as a Cache Part 2: Read-Through, Write-Through, Write-Behind](17-redis-as-cache-part-2.md) | Cache layers and loaders, `@CachePut`, the `@Transactional` ordering gap, write-behind with a queue and its failure cases |
+| 18 | [Redis as a Cache Part 3: Stampede, Penetration, Avalanche](18-redis-as-cache-part-3.md) | Lock per key, `sync = true`, stale-while-revalidate, negative caching, Bloom filters, TTL jitter, rate limiter / bulkhead / circuit breaker |
 
 **Start here → [01 · What is Redis?](01-what-is-redis.md)**
 
@@ -36,9 +41,11 @@ flowchart LR
     B --> C[04 Install & Run]
     C --> D[05 RedisTemplate]
     D --> E[06-10 Data Types]
-    E --> F[11 Memory Management]
-    F --> G[12 Atomicity & Transactions]
-    G --> H[13 Optimistic & Pessimistic Locking]
+    E --> F[11-12 Memory Management]
+    F --> G[13 Atomicity & Transactions]
+    G --> H[14 Optimistic & Pessimistic Locking]
+    H --> I[15 ElastiCache]
+    I --> J[16-18 Redis as a Cache]
 ```
 
 ---
@@ -53,6 +60,7 @@ flowchart LR
 | Set | `SADD k m` | `SMEMBERS k`, `SISMEMBER k m`, `SSCAN` | Unique, unordered |
 | Sorted Set | `ZADD k score m`, `ZINCRBY` | `ZRANGE k 0 9 REV WITHSCORES`, `ZRANK` | Sorted by score |
 | Locks | `SET lock:k token NX EX 30` | `WATCH k`, `GET lock:k` | Release only your own lock: `DELEX lock:k IFEQ token` (8.4+) or a Lua script |
+| Cluster | `CLUSTER KEYSLOT k`, `{tag}` in key names | `CLUSTER SLOTS`, `redis-cli -c` | 16,384 slots; multi-key commands need one slot |
 | Keys | `DEL k`, `EXPIRE k s` | `TTL k`, `TYPE k`, `OBJECT ENCODING k` | |
 | Server | `CONFIG SET p v` | `INFO memory`, `CONFIG GET p` | |
 
@@ -60,7 +68,7 @@ flowchart LR
 
 ## 🖼️ About diagrams and images
 
-- Screenshots and hand-drawn diagrams are in the [`images/`](images/) folder and use **relative paths**, so they work on GitHub and in any Markdown app that opens this folder.
+- Screenshots and hand-drawn diagrams are in the [`images/`](images/) folder. The notes link to them by their **raw GitHub URL**, so they show up in any Markdown app (including Read.md on iPad) as long as there's an internet connection.
 - Many flows are also drawn with **Mermaid** (` ```mermaid ` blocks). These render on **GitHub**, **GitLab**, **Obsidian**, **Typora**, **Notion** (code block → Mermaid) and in VS Code with a Mermaid extension. Where a Mermaid diagram matters, a screenshot is usually included as well, for apps that can't render Mermaid.
 
 ## 📁 Folder structure
@@ -78,8 +86,13 @@ notes/
 ├── 08-lists.md
 ├── 09-sets.md
 ├── 10-sorted-sets.md
-├── 11-memory-management.md
-├── 12-atomicity-and-transactions.md
-├── 13-optimistic-and-pessimistic-locking.md
+├── 11-memory-management-part-1.md
+├── 12-memory-management-part-2.md
+├── 13-atomicity-and-transactions.md
+├── 14-optimistic-and-pessimistic-locking.md
+├── 15-elasticache.md
+├── 16-redis-as-cache-part-1.md
+├── 17-redis-as-cache-part-2.md
+├── 18-redis-as-cache-part-3.md
 └── images/                            ← screenshots & diagrams
 ```

@@ -1,6 +1,6 @@
-# 12 · Redis Atomicity and Transactions
+# 13 · Redis Atomicity and Transactions
 
-[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](13-optimistic-and-pessimistic-locking.md)
+[← Previous: Memory Management Part 2](12-memory-management-part-2.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](14-optimistic-and-pessimistic-locking.md)
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## Every command is atomic
 
-![Single-threaded command execution](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/12-single-thread-model.png)
+![Single-threaded command execution](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/13-single-thread-model.png)
 
 ```mermaid
 flowchart LR
@@ -229,7 +229,7 @@ public class RedisTestController {
 
 **`RedisTemplate` does not guarantee that these separate calls use the same physical connection.** Each call may borrow a connection from the pool and give it back afterwards.
 
-![Wrong way: commands spread over different connections](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/12-wrong-way-connections.png)
+![Wrong way: commands spread over different connections](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/13-wrong-way-connections.png)
 
 Conceptually we could end up with:
 
@@ -388,4 +388,4 @@ Final state, which is **inconsistent**:
 
 ---
 
-[← Previous: Memory Management](11-memory-management.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](13-optimistic-and-pessimistic-locking.md)
+[← Previous: Memory Management Part 2](12-memory-management-part-2.md) | [🏠 Index](README.md) | [Next: Optimistic and Pessimistic Locking →](14-optimistic-and-pessimistic-locking.md)

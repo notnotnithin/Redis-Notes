@@ -1,6 +1,6 @@
-# 13 · Redis Optimistic and Pessimistic Locking
+# 14 · Redis Optimistic and Pessimistic Locking
 
-[← Previous: Atomicity and Transactions](12-atomicity-and-transactions.md) | [🏠 Index](README.md)
+[← Previous: Atomicity and Transactions](13-atomicity-and-transactions.md) | [🏠 Index](README.md) | [Next: Amazon ElastiCache →](15-elasticache.md)
 
 ---
 
@@ -27,7 +27,7 @@
 - [Optimistic vs pessimistic: which one?](#optimistic-vs-pessimistic-which-one)
 - [Key takeaways](#key-takeaways)
 
-> **Prerequisite:** [Atomicity and Transactions](12-atomicity-and-transactions.md), especially `MULTI`/`EXEC`, the per-connection transaction queue and Spring's `SessionCallback`.
+> **Prerequisite:** [Atomicity and Transactions](13-atomicity-and-transactions.md), especially `MULTI`/`EXEC`, the per-connection transaction queue and Spring's `SessionCallback`.
 
 ---
 
@@ -174,7 +174,7 @@ public class WalletService {
 
 Let's confirm our understanding against the Redis source code ([`src/multi.c`](https://github.com/redis/redis/blob/unstable/src/multi.c#L35)). Simplified:
 
-![Annotated multi.c: queueMultiCommand and execCommand](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/13-multi-c-source.png)
+![Annotated multi.c: queueMultiCommand and execCommand](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/14-multi-c-source.png)
 
 ```c
 /* src/multi.c (simplified) */
@@ -220,7 +220,7 @@ void execCommand(client *c) {
 | `c->mstate.count++` | Insert the command into the client's queue and increase the count. |
 | `EXEC without MULTI` | Calling `EXEC` without `MULTI` is an error. |
 | `CLIENT_DIRTY_CAS` | Set when **a watched key was modified**. `EXEC` replies **nil** and discards the transaction. |
-| `CLIENT_DIRTY_EXEC` | Set when a command failed at **queue time** (e.g. a syntax error). `EXEC` replies **`EXECABORT`** (see [chapter 12](12-atomicity-and-transactions.md#use-case-2-all-or-nothing-submission)). |
+| `CLIENT_DIRTY_EXEC` | Set when a command failed at **queue time** (e.g. a syntax error). `EXEC` replies **`EXECABORT`** (see [chapter 13](13-atomicity-and-transactions.md#use-case-2-all-or-nothing-submission)). |
 | `unwatchAllKeys(c)` | All good: first **UNWATCH all keys**... |
 | the `for` loop + `call(...)` | ...then execute the queued commands **one by one**. A failing command just produces an error reply. That's why there's no rollback. |
 
@@ -346,7 +346,7 @@ A naive `GET` → compare → `DEL` in application code is **not** safe, because
 
 If anybody changes the lock key after we start watching it, our `EXEC` is cancelled and **nothing is deleted**.
 
-![Safe delete with WATCH: flowchart](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/13-safe-delete-watch-flow.png)
+![Safe delete with WATCH: flowchart](https://raw.githubusercontent.com/notnotnithin/Redis-Notes/main/notes/images/14-safe-delete-watch-flow.png)
 
 ```mermaid
 flowchart TD
@@ -710,4 +710,4 @@ If a client cannot acquire **all** the locks it needs within a timeout, it shoul
 
 ---
 
-[← Previous: Atomicity and Transactions](12-atomicity-and-transactions.md) | [🏠 Index](README.md)
+[← Previous: Atomicity and Transactions](13-atomicity-and-transactions.md) | [🏠 Index](README.md) | [Next: Amazon ElastiCache →](15-elasticache.md)

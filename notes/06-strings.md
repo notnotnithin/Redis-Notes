@@ -170,7 +170,7 @@ OK
 (integer) 12
 ```
 
-(More on this in [Atomicity & Transactions](12-atomicity-and-transactions.md).)
+(More on this in [Atomicity & Transactions](13-atomicity-and-transactions.md).)
 
 ---
 
